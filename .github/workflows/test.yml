@@ -1,4 +1,4 @@
-name: Checkout Practice
+name: Multiple Jobs Practice
 
 on:
   push:
@@ -7,15 +7,20 @@ on:
   workflow_dispatch:
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check System
+        run: echo "Checking system..."
+
   test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Run Tests
+        run: echo "Running tests..."
 
-      - name: Show Repository Files
-        run: ls -la
-
-      - name: Show Current Directory
-        run: pwd
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application
+        run: echo "Building application..."
