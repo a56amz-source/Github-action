@@ -16,10 +16,10 @@ jobs:
 
     steps:
       - name: Show App Name
-        run: echo "Application: $APP_NAME"
+        run: 'echo "Application: $APP_NAME"'
 
       - name: Show App Version
-        run: echo "Version: $APP_VERSION"
+        run: 'echo "Version: $APP_VERSION"'
 
       - name: Show Current Directory
         run: pwd
